@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loki's litter tracker</title>
+<meta name="description" content="Checklists, weights, photos and notes for Loki's litter, from whelping to new homes.">
+<meta name="theme-color" content="#121014">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Loki's litter tracker">
+<meta property="og:description" content="Every pup, every stage, from whelping to new homes.">
+<meta property="og:image" content="https://zk77791.github.io/loki/thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#121014;color:#f1ece6;font:17px/1.5 "Nunito Sans",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+main{max-width:420px;width:100%;text-align:center}
+img{width:148px;height:148px;border-radius:50%;object-fit:cover;border:3px solid #d39a62}
+h1{font:600 34px/1.1 Fredoka,system-ui,sans-serif;margin:18px 0 6px}
+p{color:#a59c95;margin:0 0 18px}
+a.b,button{display:block;width:100%;min-height:52px;margin:10px 0;border-radius:999px;font:700 17px "Nunito Sans",system-ui,sans-serif;border:1px solid #2f2a31;background:#1b181d;color:#f1ece6;text-decoration:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
+a.go,button.go{background:#d39a62;border-color:#d39a62;color:#1b120a}
+ol{text-align:left;color:#a59c95;padding-left:22px;margin:16px 0 0}
+li{margin:4px 0}b{color:#f1ece6}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon-512.png" alt="Loki">
+  <h1>Loki's litter tracker</h1>
+  <p id="msg">Every pup, every stage, from whelping to new homes.</p>
+  <a class="b go" id="open" href="https://claude.ai/artifact/6aKxAmSTTfnWYGSdxSqYod">Open the tracker</a>
+  <button type="button" id="inst" hidden>Install as an app</button>
+  <div id="how">
+    <ol>
+      <li><b>Android:</b> in Chrome tap <b>⋮</b>, then <b>Install app</b> or <b>Add to Home screen</b>, then <b>Install</b>.</li>
+      <li><b>iPhone:</b> in Safari tap <b>Share</b>, then <b>Add to Home Screen</b>.</li>
+      <li>Loki's face appears on your home screen. Tap it any time to open the tracker.</li>
+    </ol>
+  </div>
+</main>
+<script>
+{
+  const URL_="https://claude.ai/artifact/6aKxAmSTTfnWYGSdxSqYod";
+  const app=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true||new URLSearchParams(location.search).has("app");
+  if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+  if(app){document.getElementById("msg").textContent="Opening the tracker…";document.getElementById("how").hidden=true;setTimeout(()=>location.replace(URL_),300)}
+  let ev=null;const b=document.getElementById("inst");
+  addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;if(!app)b.hidden=false});
+  b.addEventListener("click",async()=>{if(!ev)return;ev.prompt();await ev.userChoice.catch(()=>{});ev=null;b.hidden=true});
+  addEventListener("appinstalled",()=>{b.hidden=true;document.getElementById("msg").textContent="Installed. Look for Loki's face on your home screen."});
+}
+</script>
+</body>
+</html>
